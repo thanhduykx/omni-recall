@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 import { Menu, Tray, nativeImage, type BrowserWindow } from 'electron';
 import { deflateSync } from 'node:zlib';
 

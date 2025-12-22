@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 import React from 'react';
 import type { Account, DashboardStats, ZaloPcBridgeStatus } from '../../shared/types';
 import { PLATFORMS } from '../../shared/platforms';

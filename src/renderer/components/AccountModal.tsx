@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 import React, { useState } from 'react';
 import type { Account, AccountPlatformId, CreateAccountInput, UpdateAccountPatch } from '../../shared/types';
 import { ACCOUNT_PLATFORMS, DEFAULT_ACCOUNT_GROUPS, PLATFORMS } from '../../shared/platforms';

@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 import React, { useEffect, useState } from 'react';
 import type { PlatformId, UnifiedNotification } from '../../shared/types';
 import { ACCOUNT_PLATFORMS } from '../../shared/platforms';
