@@ -1,0 +1,42 @@
+{
+  "name": "omni-recall",
+  "version": "1.0.0",
+  "description": "Multi-account desktop messaging hub (Zalo, Messenger, Telegram, WhatsApp, Instagram) with integrated Zalo Recall v12",
+  "main": "dist-electron/main/index.js",
+  "private": false,
+  "license": "MIT",
+  "author": "Dương Thành Thanh Duy (thanhduykx)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thanhduykx/omni-recall.git"
+  },
+  "scripts": {
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:electron && npm run build:renderer",
+    "typecheck": "tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.json --noEmit",
+    "dev:renderer": "vite --port 5179 --strictPort",
+    "dev:electron": "npm run build:electron && wait-on tcp:127.0.0.1:5179 && cross-env OMNI_DEV_URL=http://127.0.0.1:5179 electron dist-electron/main/index.js",
+    "dev": "concurrently -k \"npm run dev:renderer\" \"npm run dev:electron\"",
+    "start": "npm run build && electron dist-electron/main/index.js",
+    "test": "npm run build:electron && node --test tests/*.test.mjs",
+    "audit:public": "node publication-audit.mjs",
+    "audit:history": "node publication-audit.mjs --history"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^36.2.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "wait-on": "^8.0.2"
+  }
+}
