@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 /*
  * platform-observer.js
  * Injected into Messenger, Telegram, WhatsApp, Instagram, and Zalo webviews via CDP.

@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 import type { DetailedHTMLProps, HTMLAttributes } from 'react';
 import type { OmniIpcApi } from '../shared/types';
 

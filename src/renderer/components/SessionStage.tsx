@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 import React, { useEffect, useRef } from 'react';
 import type { Account, AccountPlatformId } from '../../shared/types';
 import { ACCOUNT_PLATFORMS, PLATFORMS, resolveAccountUrl } from '../../shared/platforms';

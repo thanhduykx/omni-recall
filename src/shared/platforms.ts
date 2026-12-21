@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 import type { AccountPlatformId, PlatformId, PlatformMeta } from './types';
 
 export const PLATFORMS: Record<PlatformId, PlatformMeta> = {

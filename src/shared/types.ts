@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 export type AccountPlatformId = 'zalo' | 'messenger' | 'telegram' | 'whatsapp' | 'instagram';
 export type PlatformId = AccountPlatformId | 'zalo_pc';
 
