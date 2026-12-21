@@ -119,3 +119,11 @@ npm run audit:history
 Tác giả: **Dương Thành Thanh Duy · [thanhduykx](https://github.com/thanhduykx)**
 
 Phát hành theo giấy phép [MIT](LICENSE). Dự án độc lập phục vụ mục đích quản lý cá nhân/nội bộ, không thuộc và không được tài trợ bởi Zalo, Meta hay Telegram.
+
+
+<!-- thanhduykx-authorship -->
+## Authorship & Copyright
+
+**Thanh Duy-Steve Author** · [@thanhduykx](https://github.com/thanhduykx)
+
+Attribution and copyright information for original contributions is available in [AUTHORSHIP.md](AUTHORSHIP.md).
