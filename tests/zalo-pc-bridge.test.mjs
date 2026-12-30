@@ -88,6 +88,22 @@ test('ZaloPcBridge syncs live from mock Zalo Recall server and imports example d
     assert.ok(dirImport.messagesImported >= 3);
     assert.ok(dirImport.recallsImported >= 1);
 
+    const namedArchive = path.join(tmpDir, 'named-archive');
+    fs.mkdirSync(namedArchive);
+    fs.writeFileSync(path.join(namedArchive, 'names.jsonl'), [
+      JSON.stringify({ uid: '12345678', name: 'An Nguyen' }),
+      '{corrupt line',
+      JSON.stringify({ uid: 42, name: 'Invalid UID' }),
+    ].join('\n'));
+    fs.writeFileSync(path.join(namedArchive, 'messages.jsonl'), JSON.stringify({
+      msgId: 'named-archive-message',
+      fromUid: '12345678',
+      content: 'Imported message without a display name',
+    }));
+    assert.equal((await bridge.importFromDirectory(namedArchive)).messagesImported, 1);
+    assert.equal(db.resolveContactName('zalo-pc-bridge', '12345678'), 'An Nguyen');
+    assert.equal(db.resolveContactName('zalo-pc-bridge', '42'), '42');
+
     // Create and import a .zcap.gz archive matching archive-backup.mjs format
     const imgBytes = Buffer.from('fake-png-content');
     const sha = createHash('sha256').update(imgBytes).digest('hex');

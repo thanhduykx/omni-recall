@@ -262,6 +262,11 @@ export class ZaloPcBridge {
     let recallsImported = 0;
     let mediaCopied = 0;
 
+    await readJsonlSafe(path.join(resolvedDir, 'names.jsonl'), (row) => {
+      if (typeof row.uid !== 'string' || typeof row.name !== 'string') return;
+      this.options.db.noteContactName(ZALO_PC_BRIDGE_ACCOUNT_ID, row.uid, row.name);
+    });
+
     const convFile = path.join(resolvedDir, 'conversations.jsonl');
     await readJsonlSafe(convFile, (row) => {
       if (typeof row.conversationId === 'string') {

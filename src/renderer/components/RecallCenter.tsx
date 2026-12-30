@@ -30,6 +30,24 @@ function buildMediaUrl(mediaLocal: string | null, mediaUrl: string | null): stri
   return mediaUrl || null;
 }
 
+function recordNames(record: RecallEvent | CapturedMessage) {
+  const { conversationName, conversationId, senderName, senderId } = record;
+  if (record.platform !== 'zalo_pc') return { conversationName, senderName };
+
+  const unknownChat = !conversationName || conversationName === 'undefined' ||
+    conversationName === conversationId || conversationName === `g${conversationId}` ||
+    `g${conversationName}` === conversationId;
+  const isGroup = ('isGroup' in record && record.isGroup) || /^g\d+$/.test(conversationId);
+  return {
+    conversationName: unknownChat
+      ? conversationId && (isGroup ? 'Nhóm chưa rõ tên' : 'Hội thoại chưa rõ tên')
+      : conversationName,
+    senderName: !senderName || senderName === senderId || senderName === 'undefined'
+      ? ''
+      : senderName,
+  };
+}
+
 export const RecallCenter: React.FC<RecallCenterProps> = ({
   accounts,
   bridgeStatus,
@@ -243,6 +261,7 @@ export const RecallCenter: React.FC<RecallCenterProps> = ({
             </div>
           ) : (
             recalls.map((r) => {
+              const { conversationName, senderName } = recordNames(r);
               const mediaSrc = buildMediaUrl(r.mediaLocal, r.mediaUrl);
               return (
                 <div key={r.id} className={`recall-card ${r.seen ? '' : 'unseen'}`}>
@@ -251,11 +270,11 @@ export const RecallCenter: React.FC<RecallCenterProps> = ({
                       <PlatformIcon platform={r.platform} size={20} />
                       <strong>{r.accountName}</strong>
                       <span style={{ color: 'var(--muted)' }}>
-                        · {r.conversationName || 'Hội thoại'}
+                        · {conversationName || 'Hội thoại'}
                       </span>
-                      {r.senderName && (
+                      {senderName && (
                         <span style={{ color: 'var(--accent)', fontWeight: 600 }}>
-                          · {r.senderName}
+                          · {senderName}
                         </span>
                       )}
                       <span className={`badge ${r.recovered ? 'recovered' : 'missing'}`}>
@@ -328,6 +347,7 @@ export const RecallCenter: React.FC<RecallCenterProps> = ({
             </div>
           ) : (
             messages.map((m) => {
+              const { conversationName, senderName } = recordNames(m);
               const mediaSrc = buildMediaUrl(m.mediaLocal, m.mediaUrl);
               return (
                 <div key={`${m.accountId}:${m.msgId}`} className="recall-card">
@@ -335,8 +355,8 @@ export const RecallCenter: React.FC<RecallCenterProps> = ({
                     <div className="recall-meta">
                       <PlatformIcon platform={m.platform} size={18} />
                       <strong>{PLATFORMS[m.platform]?.shortName}</strong>
-                      <span>· {m.conversationName || m.conversationId}</span>
-                      {m.senderName && <span style={{ color: 'var(--accent)' }}>· {m.senderName}</span>}
+                      <span>· {conversationName || (m.platform === 'zalo_pc' ? 'Hội thoại' : m.conversationId)}</span>
+                      {senderName && <span style={{ color: 'var(--accent)' }}>· {senderName}</span>}
                       {m.isRecalled && <span className="badge danger">Đã thu hồi</span>}
                       {m.editHistory.length > 0 && (
                         <span className="badge missing">Đã sửa {m.editHistory.length} lần</span>
